@@ -1,0 +1,38 @@
+import re
+
+INPUT_FILE = "input.txt"
+OUTPUT_FILE = "emails.txt"
+
+
+def extract_emails(text):
+    """Extract email addresses from text using regular expressions."""
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    return re.findall(pattern, text)
+
+
+def main():
+    try:
+        # Read input file
+        with open(INPUT_FILE, "r", encoding="utf-8") as file:
+            content = file.read()
+
+        # Extract emails
+        emails = extract_emails(content)
+
+        # Save emails to output file
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+            for email in emails:
+                file.write(email + "\n")
+
+        print("Email extraction completed successfully.")
+        print(f"Total email addresses found: {len(emails)}")
+        print(f"Results saved to '{OUTPUT_FILE}'")
+
+    except FileNotFoundError:
+        print(f"Error: '{INPUT_FILE}' not found.")
+    except Exception as e:
+        print("An error occurred:", e)
+
+
+if __name__ == "__main__":
+    main()
